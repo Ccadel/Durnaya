@@ -1,0 +1,15 @@
+name: Build Android Mod
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile libMyMod.so
+        run: |
+          $ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang++ \
+          -shared -fPIC -O2 main.cpp -o libMyMod.so -llog
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libMyMod
+          path: libMyMod.so
